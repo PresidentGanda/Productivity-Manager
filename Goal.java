@@ -1,20 +1,16 @@
 public class Goal {
-    public int days;
-    public int hoursPer;  //put time horizon in format int. use try catch to ensure that they get it right
+    public int durationInMinutes;  //put time horizon in format int. use try catch to ensure that they get it right
     public String task;
+    boolean completed = false;
 
-    public Goal (int days, int hoursPer, String task) {
-        this.days = days;
-        this.hoursPer = hoursPer;
+    public Goal (int durationInMinutes, String task) {
+        this.durationInMinutes = durationInMinutes;
         this.task = task;
     }
 
-    public int getDays() {
-        return days;
-    }
 
-    public int getHours() {
-        return hoursPer;
+    public int getDurationInMinutes() {
+        return durationInMinutes;
     }
 
     public String getTask() {
@@ -25,11 +21,19 @@ public class Goal {
         return name.equals(task);
     }
 
-    
+    public void setCompleted() {
+        completed = true;
+    }
+
+    public boolean isCompleted() {
+        return completed;
+    }
+
+    @Override
     public boolean equals(Object o) {
         if (o instanceof Goal g) {
             if (g.getTask().equals(task)
-                && g.getDays() == days && g.getHours() == hoursPer ) {
+                && g.getDurationInMinutes() == durationInMinutes) {
                 return true;
             }
         }
