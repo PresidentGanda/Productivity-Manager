@@ -17,6 +17,15 @@ public class User {
         goals.add(goal);
     }
 
+    public boolean allTasksComplete() {
+        for (int i = 0; i < goals.size(); i++) {
+            if (!goals.get(i).isCompleted()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public Goal findGoalWithName(String task) {
         for (int i = 0; i < goals.size(); i++) {
             if (goals.get(i).taskNameEquals(task)) return goals.get(i);

@@ -1,7 +1,8 @@
 public class Goal {
     public int durationInMinutes;  //put time horizon in format int. use try catch to ensure that they get it right
     public String task;
-    boolean completed = false;
+    public boolean completed = false;
+    public int amountOfBreaks = 0;
 
     public Goal (int durationInMinutes, String task) {
         this.durationInMinutes = durationInMinutes;
@@ -27,6 +28,14 @@ public class Goal {
 
     public boolean isCompleted() {
         return completed;
+    }
+
+    public void setBreaks(int b) {
+        amountOfBreaks = b;
+    }
+
+    public int getAmountOfBreaks() {
+        return amountOfBreaks;
     }
 
     @Override

@@ -54,10 +54,39 @@ public class Main {
                             waitingForResponse = false;
                         }
                         case "old" -> {
+                            if (users.get(location).allTasksComplete()) {
+                                IO.println("All tasks complete for this user.");
+                                waitingForResponse = false;
+                                continue;
+                            }
+                            int stops = 0;
+                            IO.println("Once you start a task, you cannot exit until the timer expires.");
+                                IO.println("Type \"postpone\" now to delay starting the task.");
+                                String postponeOrTimerText = 
+IO.readln("Otherwise, enter a number for the amount of reminders you would like to receive.\n");
+                                if (postponeOrTimerText.toLowerCase().equals("close")) {
+                                    on = false;
+                                    waitingForResponse = false;
+                                    continue;
+                                }
+                                if (postponeOrTimerText.equals("postpone")) {
+                                    waitingForResponse = false;
+                                    continue;
+                                } else {
+                                    boolean waitingForTimerInt = true;
+                                    while (waitingForTimerInt) {
+                                        try {
+                                            stops = Integer.parseInt(postponeOrTimerText);
+                                            waitingForTimerInt = false;
+                                        } catch (Exception e) {
+                                            postponeOrTimerText = IO.readln("Please enter an int for the amount of reminders you want.\n");
+                                        }
+                                    }
+                                }
                             boolean foundGoalName = false;
                             while (!foundGoalName) {
                                 try {
-                                    String currentGoalName = IO.readln("What is the name of the task you want to work on?\n");
+                                    String currentGoalName = IO.readln("What is the name of the task you want to work on? \n");
                                     if (currentGoalName.toLowerCase().equals("close")) {
                                         on = false;
                                         foundGoalName = true;
@@ -67,13 +96,18 @@ public class Main {
                                     if (users.get(location).checkGoalWithName(currentGoalName)) {
                                         foundGoalName = true;
                                         Goal input = users.get(location).findGoalWithName(currentGoalName);
+                                        if (input.isCompleted()) {
+                                            foundGoalName = false;
+                                            throw new Exception("Task already completed.");
+                                        }
+                                        input.setBreaks(stops);
                                         Running taskStarted = new Running(input);
-                                        //  start the task with running class
+                                        //start the task with running class
                                     } else {
                                         throw new Exception("Couldn't find task with that name, try again");
                                     }
                                 } catch (Exception e) {
-                                    IO.println();
+                                    IO.println(e);
                                 }
                             }
                             waitingForResponse = false;
