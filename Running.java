@@ -2,13 +2,13 @@ import java.time.Duration;
 import java.time.Instant;
 
 public class Running {
-    //  create a class that goes while the user is logged in
     private Instant startTime;
     private Instant endTime;
     public Goal goal;
     public int breakTime = 0;
     private Boolean running = false;
 
+    //Initializes when the user starts a task and runs the startTask method using the goal's information
     public Running(Goal goal) {
         this.goal = goal;
         running = true;
@@ -16,7 +16,8 @@ public class Running {
         startTask(goal);
     }
 
-    public void startTask(Goal goal) {
+    //Starts the task
+    public final void startTask(Goal goal) {
         startTime = Instant.now();
         endTime = startTime.plus(Duration.ofMinutes(goal.getDurationInMinutes()));
         running = true;
@@ -33,16 +34,16 @@ public class Running {
                 continue;
             }
             try {
-                Thread.sleep(breakTime * 1000);
+                Thread.sleep(breakTime * 1000);  //stops the program until the next notification interval
 
             } catch (Exception e) {
+                e.printStackTrace();
             }
-        } while (running);  //use thread sleep to allow the user to time how long they want in between reminders
-        
-
-
+        } while (running);
     }
-    public Duration timeLeft() {
+
+    //this method displays how much time is left in a task at this very moment
+    public Duration timeLeft() {  
         Duration remaining = Duration.between(Instant.now(), endTime);
         return remaining.isNegative() ? Duration.ZERO : remaining;
     }

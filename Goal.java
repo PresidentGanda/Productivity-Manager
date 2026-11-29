@@ -1,10 +1,11 @@
 public class Goal {
-    public int durationInMinutes;  //put time horizon in format int. use try catch to ensure that they get it right
+    public int durationInMinutes;
     public String task;
     public boolean completed = false;
     public int amountOfBreaks = 0;
 
-    public Goal (int durationInMinutes, String task) {
+    //creates a goal using the users inputted task name and time horizon
+    public Goal(int durationInMinutes, String task) {
         this.durationInMinutes = durationInMinutes;
         this.task = task;
     }
@@ -38,14 +39,4 @@ public class Goal {
         return amountOfBreaks;
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (o instanceof Goal g) {
-            if (g.getTask().equals(task)
-                && g.getDurationInMinutes() == durationInMinutes) {
-                return true;
-            }
-        }
-        return false;
-    }
 }
