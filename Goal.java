@@ -1,8 +1,8 @@
 public class Goal {
-    public int durationInMinutes;
-    public String task;
-    public boolean completed = false;
-    public int amountOfBreaks = 0;
+    private final int durationInMinutes;
+    private final String task;
+    private boolean completed = false;
+    private int amountOfBreaks = 0;
 
     //creates a goal using the users inputted task name and time horizon
     public Goal(int durationInMinutes, String task) {
